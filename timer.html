@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Werewords – จับเวลาทายคำ</title>
+<meta name="claude:search" content="หน้าจอเดียวสำหรับเล่นบอร์ดเกม Werewords ภาษาไทยบนโน้ตบุ๊ก ไอแพด และคอมพิวเตอร์ มีตัวจับเวลาวงแหวน 5 นาที ปรับได้ทีละ 30 วินาที เสียงติ๊กต่อก คลังคำ 300 คำแบ่งระดับความยาก ปุ่มทายถูกผิด พลุและเสียงเอฟเฟกต์ เวอร์ชันเต็ม 500 คำ">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg1:#f6f1e7;--bg2:#e9e1f7;--card:rgba(255,255,255,.75);--tx:#1d1b2e;--mu:#6b6880;--ac:#6c4cf1;--ok:#13a56b;--no:#e0483e;--bd:rgba(80,60,140,.15);--ring:#e4def3;--tree:#cdbfe9;--sd:none;--moonop:.5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg1:#14102a;--bg2:#2a1a4d;--card:rgba(255,255,255,.07);--tx:#f3f0ff;--mu:#a29ec4;--ac:#a58bff;--ok:#2fd08a;--no:#ff6a5e;--bd:rgba(255,255,255,.12);--ring:rgba(255,255,255,.12);--tree:#0b0818;--sd:block;--moonop:1}}
+:root[data-theme="dark"]{color-scheme:dark;--bg1:#14102a;--bg2:#2a1a4d;--card:rgba(255,255,255,.07);--tx:#f3f0ff;--mu:#a29ec4;--ac:#a58bff;--ok:#2fd08a;--no:#ff6a5e;--bd:rgba(255,255,255,.12);--ring:rgba(255,255,255,.12);--tree:#0b0818;--sd:block;--moonop:1}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;color:var(--tx);font-family:"Noto Sans Thai","Sarabun",system-ui,sans-serif;background:radial-gradient(1200px 700px at 15% 0%,var(--bg2),transparent 60%),var(--bg1)}
+#app{--g1:#a58bff;--g2:#6c4cf1;position:relative;z-index:1;height:100%;max-width:1200px;margin:0 auto;padding:clamp(12px,2.2vh,24px) clamp(14px,3vw,32px);display:grid;grid-template-rows:auto 1fr auto;gap:clamp(10px,2vh,20px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{margin:0;font-size:clamp(20px,3vh,28px);letter-spacing:.3px}
+header h1 small{font-size:12px;color:var(--mu);font-weight:500;margin-left:8px;padding:2px 8px;border:1px solid var(--bd);border-radius:99px}
+.tools{display:flex;gap:8px;align-items:center}
+main{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(12px,2vw,24px);min-height:0}
+.card{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:28px;padding:clamp(16px,3vh,32px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.6vh,16px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(60,30,140,.12);text-align:center;min-height:0}
+.lbl{color:var(--mu);font-size:clamp(13px,1.8vh,16px);letter-spacing:.5px}
+.ringwrap{position:relative;width:min(100%,44vh,380px);aspect-ratio:1}
+.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringwrap circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ringwrap .bg{stroke:var(--ring)}
+#rg{stroke:var(--ac);transition:stroke-dashoffset .3s linear,stroke .3s}
+.ringwrap.low #rg{stroke:var(--no)}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.time{font-size:clamp(48px,11vh,104px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.low .time{color:var(--no);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.phase{margin-top:6px;font-size:clamp(13px,1.9vh,17px);color:var(--mu)}
+.adjs{display:flex;gap:clamp(16px,3vw,40px);flex-wrap:wrap;justify-content:center}.adj .lbl{min-width:76px;line-height:1.5}.adj .lbl b{color:var(--tx)}
+.adj{display:flex;gap:14px;align-items:center}
+.circ{width:clamp(40px,5.6vh,54px);height:clamp(40px,5.6vh,54px);border-radius:50%;padding:0;font-size:28px;background:transparent;color:var(--tx);border:1.5px solid var(--bd)}
+.circ:hover:not(:disabled){border-color:var(--ac);color:var(--ac)}
+button:disabled{opacity:.3;cursor:not-allowed}
+button{font:inherit;border:0;border-radius:18px;font-weight:700;cursor:pointer;transition:transform .12s,filter .15s,box-shadow .15s;color:#fff;background:var(--ac)}
+button:hover:not(:disabled){filter:brightness(1.08)}
+button:active:not(:disabled){transform:scale(.96)}
+.word{font-size:clamp(40px,10vh,96px);font-weight:800;line-height:1.15;word-break:break-word;transition:filter .3s;min-height:1.2em}
+.word.hide{filter:blur(18px);user-select:none}
+.word.empty{font-size:clamp(20px,3.4vh,30px);font-weight:500;color:var(--mu)}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:6px 18px;border-radius:99px;font-weight:700;font-size:clamp(14px,2vh,18px);color:#fff}
+.l1{background:var(--ok)}.l2{background:#e59a12}.l3{background:var(--no)}.l0{background:var(--bd);color:var(--mu)}
+.sec{background:transparent;color:var(--tx);border:1px solid var(--bd);padding:10px 18px;font-size:clamp(14px,2vh,17px);font-weight:600}
+.bar{display:flex;gap:clamp(10px,2vw,20px);justify-content:center}
+.bar button{flex:1;max-width:420px;padding:clamp(14px,2.8vh,26px) 10px;font-size:clamp(18px,3vh,26px);border-radius:22px}
+.bar .ok{background:var(--ok);box-shadow:0 8px 24px rgba(19,165,107,.35)}
+.bar .no{background:var(--no);box-shadow:0 8px 24px rgba(224,72,62,.3)}
+.bar .go{box-shadow:0 8px 24px rgba(108,76,241,.4)}
+select{font:inherit;padding:8px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+.res{font-size:clamp(22px,3.6vh,34px);font-weight:800}
+.stat{font-size:clamp(12px,1.7vh,14px);color:var(--mu)}
+.cover{width:min(100%,520px);height:clamp(90px,17vh,170px)}.cover svg{width:100%;height:100%;filter:drop-shadow(0 8px 20px rgba(108,76,241,.35))}
+.ph-guess{--g1:#ffc933;--g2:#fb8500}.ph-hunt{--g1:#ff8a5e;--g2:#d6342a}.ph-end{--g1:#4be3a4;--g2:#7c5cff}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;border-radius:50%;background:#fff;display:var(--sd);animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.moon{position:absolute;top:5vh;right:7vw;width:clamp(90px,15vh,160px);aspect-ratio:1;border-radius:50%;opacity:var(--moonop);background:radial-gradient(circle at 62% 66%,rgba(150,120,40,.18) 7%,transparent 8%),radial-gradient(circle at 32% 38%,rgba(150,120,40,.15) 11%,transparent 12%),radial-gradient(circle at 35% 35%,#fffbe8,#ffe9a8 60%,#f0cf7a);box-shadow:0 0 50px 16px rgba(255,233,168,.35),0 0 160px 60px rgba(165,139,255,.25);animation:float 8s ease-in-out infinite}
+.fog{position:absolute;bottom:0;left:-50%;width:200%;height:32vh;background:radial-gradient(ellipse at 50% 100%,rgba(165,139,255,.28),transparent 70%);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(25%)}}
+.trees{position:absolute;bottom:0;left:0;width:100%;height:24vh;fill:var(--tree)}
+@keyframes float{50%{transform:translateY(-7px)}}
+.card::after{content:"";position:absolute;inset:0;border-radius:28px;padding:1.5px;background:linear-gradient(135deg,var(--g1),transparent 45%,var(--g2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.8;pointer-events:none}
+.card{box-shadow:0 14px 50px rgba(20,10,60,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+header h1{background:linear-gradient(90deg,var(--tx),var(--g1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ringwrap .dots{stroke:var(--g1);stroke-width:1.5;stroke-dasharray:1 7;opacity:.6;transform-origin:center;animation:spin 50s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#rg{stroke:url(#rgrad);filter:drop-shadow(0 0 7px var(--g1))}
+.ringwrap.low #rg{stroke:var(--no);filter:drop-shadow(0 0 9px var(--no))}
+.center{background:radial-gradient(circle,color-mix(in srgb,var(--g1) 16%,transparent),transparent 62%);border-radius:50%}
+.time{text-shadow:0 0 28px color-mix(in srgb,var(--g1) 55%,transparent)}
+.word{background:linear-gradient(135deg,var(--tx) 30%,var(--g1));-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.55) rotate(-4deg);opacity:0}}
+.cover{animation:float 4s ease-in-out infinite}
+.chip{box-shadow:0 4px 18px rgba(0,0,0,.3),0 0 0 3px rgba(255,255,255,.08)}
+.res{animation:pop .6s cubic-bezier(.2,1.5,.4,1);font-size:clamp(26px,4.6vh,42px)!important;text-shadow:0 0 30px currentColor}
+.bar button{position:relative;overflow:hidden;letter-spacing:.3px}
+.bar button:hover:not(:disabled){transform:translateY(-3px)}
+.bar button::after{content:"";position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:shine 3.4s infinite}
+@keyframes shine{to{left:140%}}
+.bar .go{background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 10px 30px color-mix(in srgb,var(--g2) 55%,transparent)}
+.bar .ok{background:linear-gradient(135deg,#34e0a1,#0e9462)}
+.bar .no{background:linear-gradient(135deg,#ff7a6e,#c93228)}
+.circ{background:var(--card)}
+#flash{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:4}
+#flash.on{animation:fl .8s ease-out}
+@keyframes fl{0%{opacity:.9}100%{opacity:0}}
+.row2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#toast{position:fixed;left:50%;bottom:14vh;transform:translate(-50%,20px);background:var(--tx);color:var(--bg1);padding:12px 22px;border-radius:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:8}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.shake{animation:sh .5s}
+@keyframes sh{20%,60%{transform:translateX(-14px)}40%,80%{transform:translateX(14px)}}
+@media (max-width:760px){#app{height:auto;min-height:100%}main{grid-template-columns:1fr}.ringwrap{width:min(100%,300px)}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"><div class="moon"></div><div class="fog"></div><svg class="trees" id="trees" viewBox="0 0 1200 200" preserveAspectRatio="none"></svg></div>
+<div id="flash"></div>
+<div id="toast"></div>
+<div id="app"></div>
+<canvas id="fx"></canvas>
+<script>
+const W={1:"โดราเอมอน ซูเปอร์แมน แบทแมน สไปเดอร์แมน พิคาจู มิกกี้เมาส์ ชินจัง โคนัน ซินเดอเรลลา สโนว์ไวท์ หมีพูห์ เอลซ่า ต้มยำกุ้ง ส้มตำ ผัดไทย ข้าวผัด ผัดกะเพรา แกงเขียวหวาน ข้าวมันไก่ ข้าวเหนียวมะม่วง ก๋วยเตี๋ยว ไข่เจียว หมูปิ้ง ไก่ทอด ไอศกรีม พิซซ่า แฮมเบอร์เกอร์ ชานมไข่มุก ตู้เย็น พัดลม แอร์ โทรทัศน์ โทรศัพท์ คอมพิวเตอร์ หม้อหุงข้าว ไมโครเวฟ เครื่องซักผ้า หลอดไฟ แปรงสีฟัน ร่ม แว่นตา นาฬิกา กระเป๋า รองเท้า หมวก กุญแจ เซเว่น วัดพระแก้ว ห้างสรรพสินค้า สนามบิน ตลาด สวนสัตว์ ชายหาด โรงพยาบาล โรงเรียน ช้าง แมว หมา ปลา ไก่ หมู ม้า นก ลิง สิงโต พระอาทิตย์ พระจันทร์ รุ้งกินน้ำ ฟุตบอล เค้ก ลูกโป่ง จักรยาน รถไฟ เครื่องบิน ตุ๊กตา ดินสอ หนังสือ ช้อน โต๊ะ เตียง หมอน รถยนต์ ช็อกโกแลต ขนมปัง กาแฟ ปากกา เรือ กล้วย แตงโม มินนี่เมาส์ โดนัลด์ดั๊ก หนูน้อยหมวกแดง ข้าวเหนียว ข้าวสวย ไข่ต้ม ไข่ดาว ต้มจืด ปลาเผา หมูทอด หมูกรอบ ขนมจีน ลูกชิ้น ไส้กรอก ป๊อปคอร์น มันฝรั่งทอด โดนัท คุกกี้ น้ำส้ม นมสด ทุเรียน มะม่วง ส้ม องุ่น แอปเปิ้ล สับปะรด จาน ชาม แก้วน้ำ ขวดน้ำ กระทะ มีด หวี สบู่ แชมพู ผ้าเช็ดตัว ผ้าห่ม เก้าอี้ กระจก ประตู หน้าต่าง บันได รถเมล์ แท็กซี่ มอเตอร์ไซค์ บ้าน วัด สวนสาธารณะ ร้านอาหาร โรงหนัง สระว่ายน้ำ ห้องสมุด ว่ายน้ำ ร้องเพลง เต้น วาดรูป ครู หมอ ตำรวจ ทหาร พยาบาล",2:"ธอร์ กัปตันอเมริกา วันเดอร์วูแมน แบล็กแพนเธอร์ ดอกเตอร์สเตรนจ์ ธานอส โจ๊กเกอร์ มาริโอ้ ซอนิค แองกรีเบิร์ด ปีเตอร์แพน อะลาดิน ซิมบ้า แฮร์รี่พอตเตอร์ โวลเดอมอร์ เชอร์ล็อกโฮล์มส์ ดาร์ธเวเดอร์ ก็อตซิลล่า คิงคอง มินเนี่ยน เชร็ค นีโม บัซไลท์เยียร์ อุลตร้าแมน คาเมนไรเดอร์ เซเลอร์มูน สนูปี้ แม่นาคพระโขนง พระอภัยมณี สังข์ทอง ยักษ์ปักหลั่น ลาบ น้ำตกหมู ต้มข่าไก่ แกงมัสมั่น พะแนง ข้าวขาหมู ข้าวหมูแดง บะหมี่ ข้าวต้ม โจ๊ก ขนมครก ทองหยอด ลอดช่อง ปาท่องโก๋ ไส้กรอกอีสาน แหนม หอยทอด กล้วยทอด หอไอเฟล กำแพงเมืองจีน พีระมิด ทัชมาฮาล เทพีเสรีภาพ ดิสนีย์แลนด์ พระบรมมหาราชวัง วัดอรุณ เกาะสมุย ภูเก็ต เชียงใหม่ พัทยา สยามพารากอน จตุจักร ถนนข้าวสาร ดอยอินทนนท์ เตารีด เครื่องดูดฝุ่น กระติกน้ำร้อน เครื่องปั่น เตาแก๊ส หม้อทอดไร้น้ำมัน เครื่องเล่นเกม จอยสติ๊ก หูฟัง ลำโพง กล้องถ่ายรูป พาวเวอร์แบงก์ รีโมต โจรสลัด มังกร นางฟ้า ซานตาคลอส แวมไพร์ พ่อมด มนุษย์ต่างดาว หุ่นยนต์ นินจา ซามูไร นักบินอวกาศ ภูเขาไฟ น้ำตก ถ้ำ ราพันเซล โมอาน่า สติทช์ ลิตเติ้ลเมอร์เมด ตู้เซฟ เตาปิ้งขนมปัง จักรยานยนต์ ตึกใบหยก โอลาฟ วูดดี้ ไลท์นิ่งแม็คควีน ออพติมัสไพรม์ แอนท์แมน แบล็กวิโดว์ กรู๊ท ร็อกเก็ต เต่านินจา แคทวูแมน แฟลช อควาแมน ต้มเลือดหมู ข้าวไข่ข้น เป็ดย่าง ปูผัดผงกะหรี่ ปลากะพงนึ่งมะนาว ยำมะม่วง สะเต๊ะ โรตี ซาลาเปา ติ่มซำ เฟรนช์ฟรายส์ สเต็ก สปาเกตตี้ ข้าวแกง ข้าวคลุกกะปิ ขนมหม้อแกง บัวลอย เฉาก๊วย ตลาดนัด หัวหิน กระบี่ เกาะช้าง แม่ฮ่องสอน ปาย หอนาฬิกา มหาวิทยาลัย ญี่ปุ่น เกาหลี ลอนดอน นิวยอร์ก ปารีส โตเกียว ออสเตรเลีย อียิปต์ เครื่องทำน้ำอุ่น เครื่องคิดเลข ปลั๊กไฟ แบตเตอรี่ กล้องวงจรปิด เครื่องชั่งน้ำหนัก เครื่องพิมพ์ เมาส์ คีย์บอร์ด แท็บเล็ต นักบิน นักสืบ เชฟ จิตรกร นักวิทยาศาสตร์ สถาปนิก นักร้อง นักกีฬา ฮัลค์ ไอรอนแมน ทอมแอนด์เจอร์รี่ ซุนหงอคง สพันจ์บ๊อบ เฮลโลคิตตี้ ดัมโบ้ ป๊อปอาย การ์ฟิลด์ พลูโต บาร์บี้ ลูฟี่ นารูโตะ ไดร์เป่าผม กรรไกร ตะเกียบ ลิ้นจี่ น้ำแข็งใส ชาเขียว วอลเลย์บอล บาสเกตบอล นักดับเพลิง ตู้เสื้อผ้า เดดพูล วูล์ฟเวอรีน กอลลัม โกคู โตโตโร่ ผีน้อยคาสเปอร์ แดร็กคูล่า แฟรงเกนสไตน์ ปิโนคิโอ ต้มโคล้ง ยำวุ้นเส้น ห่อหมก ขนมจีนน้ำยา ข้าวซอย ขนมจีบ ไข่ลูกเขย ฝอยทอง แกงส้ม น้ำพริกหนุ่ม แกงฮังเล ไส้อั่ว หมูกระทะ ชาบู ซูชิ ราเมน กิมจิ อยุธยา สุโขทัย เขาใหญ่ เกาะพีพี เกาะเต่า เครื่องฟอกอากาศ หุ่นยนต์ดูดฝุ่น สมาร์ทวอทช์ โดรน เครื่องพิมพ์สามมิติ แว่นวีอาร์ ยอดา เทอร์มิเนเตอร์ เจมส์บอนด์ เฮอร์คิวลิส เมดูซ่า มิโนทอร์ ซุส ทศกัณฐ์ หนุมาน พระราม นางสีดา พญานาค กระสือ กุมารทอง นางตะเคียน โคลอสเซียม บิ๊กเบน มาชูปิกชู แกรนด์แคนยอน นครวัด ภูเขาไฟฟูจิ ตึกเอ็มไพร์สเตท อนุสาวรีย์ประชาธิปไตย วัดโพธิ์ เสาชิงช้า ไดโนเสาร์",3:"ปลาบู่ทอง นางสิบสอง พระรถเมรี ขุนช้างขุนแผน ศรีธนญชัย สุดสาคร ปราสาทหินพิมาย สะพานข้ามแม่น้ำแคว วัดร่องขุ่น ปางอุ๋ง ประชาธิปไตย เศรษฐกิจ ปรัชญา แรงโน้มถ่วง สุริยุปราคา แผ่นดินไหว ปัญญาประดิษฐ์ บล็อกเชน อัลกอริทึม วัคซีน พันธุกรรม ระบบนิเวศ สังเคราะห์แสง หลุมดำ กาแล็กซี รัฐธรรมนูญ ควอนตัม ตารางธาตุ ความเร็วแสง ภาพลวงตา เงินเฟ้อ วิวัฒนาการ ภูมิคุ้มกัน อุกกาบาต ลิขสิทธิ์ นวัตกรรม จินตนาการ ความยุติธรรม เสรีภาพ สมาธิ ความทรงจำ สถาปัตยกรรม ประติมากรรม โบราณคดี เศรษฐกิจพอเพียง ห่วงโซ่อุปทาน โลกาภิวัตน์ สงครามเย็น ขนมเบื้อง ข้าวแช่ ปลาร้า แกงป่า ผัดสะตอ ภูกระดึง ทะเลสาบสงขลา เศรษฐศาสตร์ สิทธิมนุษยชน ทุนนิยม อารยธรรม จริยธรรม กวนอู โจโฉ เล่าปี่ ตือโป๊ยก่าย ตังซำจั๋ง ข้าวยำ น้ำพริกอ่อง แกงขนุน ปลาส้ม หลนปู ขนมต้ม ขนมเทียน กะละแม ตะโก้ เม็ดขนุน ขนมชั้น ทองม้วน ข้าวต้มมัด ข้าวหลาม ทาโกะยากิ ต๊อกบกกี อัตลักษณ์ สิ่งแวดล้อม ปรากฏการณ์เรือนกระจก ไมโครพลาสติก พลังงานนิวเคลียร์ แผงโซลาร์เซลล์ รถยนต์ไฟฟ้า สถานีอวกาศ จรวด กล้องโทรทรรศน์ ฟอสซิล ยุคน้ำแข็ง เรือดำน้ำ เครื่องบินรบ ซูเปอร์คอมพิวเตอร์ ระบบสุริยะ มหาสมุทร สัมพัทธภาพ แรงเสียดทาน"};
+const WORDS=[];for(const l of [1,2,3])W[l].split(" ").filter(Boolean).forEach(w=>WORDS.push({w,l}));
+const LV={1:"ง่าย ★",2:"ปานกลาง ★★",3:"ยาก ★★★"};
+let used=new Set();
+try{used=new Set(JSON.parse(localStorage.getItem("ww_used4")||"[]"))}catch(e){}
+function save(){try{localStorage.setItem("ww_used4",JSON.stringify([...used]))}catch(e){}}
+let GUESS=120;const C=2*Math.PI*90;
+let S={ph:"idle",total:300,left:300,pt:300,word:null,show:false,lv:0,mute:false,res:null,t:null,end:0,run:false,over:false,next:null,idx:-1};
+const $=id=>document.getElementById(id);
+let AC;function ctx(){if(!AC)try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}if(AC&&AC.state=="suspended")AC.resume();return AC}
+function beep(f,d,type="sine",v=.2,at=0){if(S.mute)return;const c=ctx();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;const t=c.currentTime+at;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02)}
+let tk=0;function tick(low){tk^=1;beep(low?(tk?1400:1000):(tk?900:650),.06,"square",low?.18:.1)}
+function winSnd(){[523,659,784,1047,1319].forEach((f,i)=>beep(f,.25,"triangle",.25,i*.1))}
+function loseSnd(){beep(220,.35,"sawtooth",.3);beep(165,.35,"sawtooth",.3,.3);beep(110,.6,"sawtooth",.3,.6)}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+const remain=lv=>WORDS.filter((x,i)=>!used.has(i)&&(!lv||x.l==lv)).length;
+function draw(){const pool=WORDS.map((x,i)=>i).filter(i=>!used.has(i)&&i!=S.idx&&(!S.lv||WORDS[i].l==S.lv));if(!pool.length)return null;const i=pool[Math.random()*pool.length|0];S.idx=i;return WORDS[i]}
+function stop(){clearInterval(S.t)}
+function paint(){const e=$("tm");if(!e)return;e.textContent=fmt(S.left);$("rg").style.strokeDashoffset=C*(1-S.left/S.pt);$("rw").classList.toggle("low",S.left<=10&&(S.ph=="play"||S.run))}
+function run(sec,next){stop();S.next=next;S.pt=S.left=sec;S.end=Date.now()+sec*1000;paint();S.t=setInterval(()=>{const l=Math.max(0,Math.ceil((S.end-Date.now())/1000));if(l!=S.left){S.left=l;if(l>0)tick(l<=10);paint()}if(l<=0){stop();next()}},200)}
+function go(ph){S.ph=ph;S.over=false;render()}
+function flash(){const f=$("flash");f.style.background="radial-gradient(circle,transparent 35%,rgba(224,72,62,.85))";f.classList.remove("on");void f.offsetWidth;f.classList.add("on")}
+function shake(){flash();const a=$("app");a.classList.add("shake");setTimeout(()=>a.classList.remove("shake"),600)}
+function lose(m){stop();loseSnd();S.res={t:m,c:"var(--no)"};S.show=true;S.run=false;go("end");shake()}
+function hunt(){stop();loseSnd();S.show=true;S.run=false;S.left=S.pt=GUESS;go("hunt");shake()}
+function startT(){ctx();S.run=true;render();run(GUESS,timeUp)}
+function win(m){stop();winSnd();fireworks();S.res={t:m,c:"var(--ok)"};S.show=true;S.run=false;go("end")}
+function pick(){ctx();const w=draw();if(!w){toast("คำในระดับนี้หมดแล้ว เปลี่ยนระดับหรือกดรีเซ็ตคำ");return}S.word=w;S.show=false;S.res=null;go("ready")}
+function play(){ctx();S.show=false;go("play");run(S.total,timeUp)}
+function correct(){stop();winSnd();fireworks();S.show=true;S.run=false;S.left=S.pt=GUESS;go("guess")}
+function timeUp(){stop();S.over=true;S.left=0;beep(880,.25,"square",.25);beep(880,.25,"square",.25,.35);beep(880,.55,"square",.25,.7);render()}
+function live(d){const nl=Math.max(1,S.left+d);if(S.over){S.over=false;S.left=nl;render();run(nl,S.next);return}S.end=Date.now()+nl*1000;S.pt=Math.max(S.pt+d,nl);S.left=nl;render()}
+function adj(d){S.total=Math.min(900,Math.max(30,S.total+d));const p=S.ph;if(p=="play")live(d);else{if(p!="guess"&&p!="hunt")S.left=S.pt=S.total;render()}beep(d>0?700:500,.08,"triangle")}
+function swap(){const w=draw();if(!w){toast("ไม่มีคำเหลือในระดับนี้แล้ว");return}S.word=w;S.show=false;beep(600,.1,"triangle");render()}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2800)}
+function adj2(d){GUESS=Math.min(600,Math.max(30,GUESS+d));const p=s_(),g=p=="guess"||p=="hunt";if(g&&S.run)live(d);else{if(g)S.left=S.pt=GUESS;render()}beep(d>0?700:500,.08,"triangle")}
+function s_(){return S.ph}
+function again(){S.run=false;S.word=null;S.res=null;S.left=S.pt=S.total;go("idle")}
+let rc=0;function reset(){if(!rc){rc=setTimeout(()=>{rc=0;render()},3500);render();return}clearTimeout(rc);rc=0;used=new Set();save();render();toast("ล้างประวัติคำแล้ว สุ่มได้ครบทุกคำอีกครั้ง")}
+const COVER='<div class="cover"><svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a2a9a"/><stop offset="1" stop-color="#14102a"/></linearGradient></defs><rect width="400" height="200" rx="22" fill="url(#cg)"/><g fill="#fff" opacity=".75"><circle cx="40" cy="38" r="2"/><circle cx="92" cy="70" r="1.5"/><circle cx="64" cy="150" r="2"/><circle cx="130" cy="30" r="1.5"/><circle cx="270" cy="40" r="2"/><circle cx="360" cy="150" r="1.5"/><circle cx="300" cy="170" r="2"/></g><path d="M338 28a34 34 0 1 0 0 68a26 26 0 1 1 0-68z" fill="#ffe9a8"/><path d="M150 164L158 80L184 106L216 106L242 80L250 164L226 184L200 194L174 184Z" fill="#0b0818" stroke="#a58bff" stroke-width="2.5"/><path d="M170 128l16 5-16 7zM230 128l-16 5 16 7z" fill="#ffd23f"/><text x="62" y="128" font-size="78" font-weight="800" fill="#a58bff" opacity=".55" font-family="sans-serif">?</text><text x="200" y="26" text-anchor="middle" font-size="15" fill="#d9ccff" font-family="sans-serif" letter-spacing="3">TOP SECRET</text></svg></div>';
+const PH={idle:"พร้อมเริ่มรอบใหม่",ready:"สุ่มแล้ว! นายกกด “ดูคำ” แล้วกดเริ่ม",play:"กำลังทายคำ",guess:"หมาป่าหาผู้ทำนาย",hunt:"ชาวบ้านหาหมาป่า",end:"จบรอบ"};
+function render(){
+$("app").className="ph-"+S.ph;if(S.show&&S.word&&!used.has(S.idx)){used.add(S.idx);save()}const p=S.ph,run_=p!="idle"&&p!="ready"&&p!="end",canAdj=true;
+const ph=S.over?"หมดเวลา! เลือกผลได้เลย":(p=="guess"||p=="hunt")&&!S.run?"กดปุ่มเพื่อเริ่มจับเวลา":PH[p];
+const wordHTML=S.word?(S.show?`<div class="word">${S.word.w}</div>`:COVER)+`<span class="chip l${S.word.l}">ระดับ ${LV[S.word.l]}</span>`:`<div class="word empty">กด “สุ่มคำ” เพื่อเริ่มรอบใหม่</div><span class="chip l0">ระดับ –</span>`;
+let bar="";
+if(p=="idle")bar=`<button class="go" onclick="pick()">🎲 สุ่มคำ</button>`;
+else if(p=="ready")bar=`<button class="ok" onclick="play()">▶ เริ่มจับเวลา</button>`;
+else if(p=="play")bar=`<button class="no" onclick="hunt()">✗ ทายผิด</button><button class="ok" onclick="correct()">✓ ทายถูก</button>`;
+else if((p=="guess"||p=="hunt")&&!S.run)bar=`<button class="go" onclick="startT()">⏱ เริ่มจับเวลา ${fmt(GUESS)}</button>`;
+else if(p=="guess")bar=`<button class="no" onclick="lose('หมาป่าเจอผู้ทำนาย! หมาป่าชนะ 🐺')">✗ หมาป่าเจอผู้ทำนาย</button><button class="ok" onclick="win('หาผู้ทำนายไม่เจอ! ชาวบ้านชนะ 🎉')">✓ หาไม่เจอ</button>`;
+else if(p=="hunt")bar=`<button class="no" onclick="lose('จับหมาป่าไม่ได้! หมาป่าชนะ 🐺')">✗ จับไม่ได้</button><button class="ok" onclick="win('จับหมาป่าได้! ชาวบ้านชนะ 🎉')">✓ จับหมาป่าได้</button>`;
+else bar=`<button class="go" onclick="again()">🔁 เล่นรอบต่อไป</button>`;
+$("app").innerHTML=`<header><h1>🐺 Werewords</h1><div class="tools">
+<select ${p=="idle"?"":"disabled"} onchange="S.lv=+this.value;render()"><option value="0" ${S.lv==0?"selected":""}>คละทุกระดับ</option><option value="1" ${S.lv==1?"selected":""}>ง่าย</option><option value="2" ${S.lv==2?"selected":""}>ปานกลาง</option><option value="3" ${S.lv==3?"selected":""}>ยาก</option></select>
+<span class="stat">เหลือ ${remain(S.lv)}/${WORDS.length} คำ</span>
+<button class="sec" onclick="reset()">${rc?"กดอีกครั้งเพื่อยืนยัน":"รีเซ็ตคำ"}</button><button class="sec" onclick="S.mute=!S.mute;render()">${S.mute?"🔇":"🔊"}</button></div></header>
+<main>
+<section class="card"><div class="lbl">${p=="guess"?"เวลาหมาป่าหาผู้ทำนาย":p=="hunt"?"เวลาชาวบ้านหาหมาป่า":"เวลาทายคำ"}</div>
+<div class="ringwrap" id="rw"><svg viewBox="0 0 200 200"><defs><linearGradient id="rgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient></defs><circle class="dots" cx="100" cy="100" r="98"/><circle class="bg" cx="100" cy="100" r="90"/><circle id="rg" cx="100" cy="100" r="90" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-S.left/S.pt)}"/></svg>
+<div class="center"><div class="time" id="tm">${fmt(S.left)}</div><div class="phase">${ph}</div></div></div>
+<div class="adjs"><div class="adj"><button class="circ" ${canAdj?"":"disabled"} onclick="adj(-30)">−</button><span class="lbl"><b>เวลาทายคำ</b><br>${fmt(S.total)}</span><button class="circ" ${canAdj?"":"disabled"} onclick="adj(30)">+</button></div><div class="adj"><button class="circ" ${canAdj?"":"disabled"} onclick="adj2(-30)">−</button><span class="lbl"><b>เวลาปรึกษา</b><br>${fmt(GUESS)}</span><button class="circ" ${canAdj?"":"disabled"} onclick="adj2(30)">+</button></div></div></div></section>
+<section class="card"><div class="lbl">${p=="guess"||p=="hunt"||p=="end"?"🔓 เฉลย! คำคือ":"คำปริศนา"}</div>${wordHTML}
+${p=="end"&&S.res?`<div class="res" style="color:${S.res.c}">${S.res.t}</div>`:`<div class="row2"><button class="sec" ${S.word&&(p=="ready"||p=="play")?"":"disabled"} onclick="S.show=!S.show;render()">${S.show?"🙈 ซ่อนคำ":"👁 ดูคำ"}</button><button class="sec" ${S.word&&(p=="ready"||p=="play")?"":"disabled"} onclick="swap()">🔄 เปลี่ยนคำ</button></div>`}</section>
+</main><div class="bar">${bar}</div>`;
+if(run_)paint()}
+const cv=$("fx"),cx=cv.getContext("2d");let P=[],raf=0,fxEnd=0;
+function fireworks(){cv.width=innerWidth;cv.height=innerHeight;const cols=["#ff4d6d","#ffd23f","#3ddc97","#4cc9f0","#b388ff","#ff9f1c"];fxEnd=Date.now()+3500;let n=0;
+const iv=setInterval(()=>{const x=Math.random()*cv.width*.8+cv.width*.1,y=Math.random()*cv.height*.5+60,c=cols[n%6];for(let i=0;i<70;i++){const a=Math.PI*2*i/70,s=2+Math.random()*5;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c})}beep(120+Math.random()*80,.2,"sawtooth",.08);if(++n>8)clearInterval(iv)},330);
+if(!raf)loop()}
+function loop(){cx.globalCompositeOperation="destination-out";cx.fillStyle="rgba(0,0,0,.2)";cx.fillRect(0,0,cv.width,cv.height);cx.globalCompositeOperation="source-over";P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.985;p.l-=.012;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,3,0,7);cx.fill()});cx.globalAlpha=1;if(P.length||Date.now()<fxEnd)raf=requestAnimationFrame(loop);else{raf=0;cx.clearRect(0,0,cv.width,cv.height)}}
+(function(){const sk=$("sky");for(let i=0;i<90;i++){const d=document.createElement("i"),z=Math.random()*2+1;d.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*72}%;width:${z}px;height:${z}px;animation-delay:${Math.random()*4}s;animation-duration:${2+Math.random()*3}s`;sk.appendChild(d)}
+let t='<path d="M0 200V150Q300 105 600 150T1200 138V200Z"/>';for(let i=0;i<50;i++){const x=i*24+Math.random()*10,h=70+Math.random()*90,w=h*.34;t+=`<polygon points="${x},${200-h} ${x-w},${200-h*.35} ${x+w},${200-h*.35}"/><polygon points="${x},${200-h*.7} ${x-w*1.2},200 ${x+w*1.2},200"/>`}
+$("trees").innerHTML=t})();
+render();
+</script>
+<a href="index.html" style="display:block;margin:16px auto;max-width:24rem;padding:14px;text-align:center;border-radius:10px;background:#f4c542;color:#1c2145;font-weight:700;text-decoration:none">ไปหน้ารับตัวละคร</a>
+</body>
+</html>
